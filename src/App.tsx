@@ -1,32 +1,29 @@
-import { motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
-import { Hero, HeroWelcome } from './components/Hero';
+import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Classes } from './components/Classes';
 import { Teachers } from './components/Teachers';
-import { Events } from './components/Events';
 import { Gallery } from './components/Gallery';
+import { Events } from './components/Events';
 import { Noticeboard } from './components/Noticeboard';
-import { Toppers } from './components/Toppers';
-import { Footer } from './components/Footer';
+import { MeritList } from './components/MeritList';
 import { Location } from './components/Location';
+import { Footer } from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen font-sans text-brand-text bg-aesthetic selection:bg-brand-gold/30">
+    <div className="min-h-screen bg-transparent text-charcoal font-sans selection:bg-ink-900/20 selection:text-ink-950">
       <Navbar />
-      
-      <Hero />
-      
-      <main className="w-full overflow-hidden">
-        <HeroWelcome />
+
+      <main className="w-full overflow-x-clip">
+        <Hero />
         <About />
         <Classes />
+        <MeritList />
         <Teachers />
         <Gallery />
         <Events />
         <Noticeboard />
-        <Toppers />
         <Location />
       </main>
 
@@ -34,4 +31,3 @@ export default function App() {
     </div>
   );
 }
-

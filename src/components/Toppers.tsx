@@ -1,53 +1,66 @@
 import React from 'react';
 import { Section } from './Section';
-import { GraduationCap } from 'lucide-react';
-import { motion } from 'motion/react';
+import { Award } from 'lucide-react';
 
 const topper = {
-  name: "প্রত্যুষ রায় সিংহ",
-  marks: "674",
-  image: "/images/000001.png"
+  name: 'প্রত্যুষ রায় সিংহ',
+  className: 'Class X',
+  marks: '674',
+  image: '/images/000001.png',
 };
 
 export function Toppers() {
   return (
-    <Section id="toppers" className="bg-transparent px-4 sm:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-3xl sm:text-4xl font-serif text-brand-green-900 mb-4 flex items-center justify-center font-bold">
-            <GraduationCap className="w-8 h-8 mr-3 text-brand-gold" />
-            Topper's Section
-          </h2>
-          <div className="w-24 h-1 bg-brand-gold mx-auto rounded-full mb-6"></div>
-          <p className="text-brand-text-muted mb-6">Celebrating academic excellence and our brightest minds.</p>
-          <div className="inline-flex items-center justify-center bg-brand-cream border-2 border-brand-gold/40 px-6 py-2 rounded-xl shadow-sm">
-            <span className="font-bold text-brand-green-900 uppercase tracking-widest text-sm">Class X</span>
+    <Section id="toppers" className="bg-section-sunset border-b border-ink-900/15">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+        <div className="bg-tricolor-deep text-paper rounded-2xl overflow-hidden grid lg:grid-cols-12 items-stretch shadow-lg">
+          {/* Portrait Frame */}
+          <div className="lg:col-span-5 relative min-h-[340px] sm:min-h-[400px] bg-ink-950 overflow-hidden">
+            <img
+              src={topper.image}
+              alt={topper.name}
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent pointer-events-none" />
           </div>
-        </div>
 
-        <div className="flex justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col items-center group w-64 md:w-72"
-          >
-            <div className="w-40 h-40 md:w-48 md:h-48 rounded-full border-4 border-white shadow-2xl overflow-hidden bg-brand-cream flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300 relative">
-              <img src={topper.image} alt={topper.name} className="w-full h-full object-cover object-top" />
-              <div className="absolute inset-0 rounded-full border-2 border-brand-gold/0 group-hover:border-brand-gold/50 transition-colors duration-300 pointer-events-none"></div>
+          {/* Editorial Honour Roll Copy */}
+          <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16 flex flex-col justify-center">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-brass-400 font-medium mb-4">
+              <Award className="w-4 h-4" />
+              <span>Honour Roll · {topper.className}</span>
             </div>
-            
-            <div className="text-center bg-white/90 backdrop-blur-sm w-full py-5 px-6 rounded-2xl shadow-lg border border-brand-cream/50 group-hover:border-brand-gold/50 transition-colors duration-300">
-              <h3 className="font-serif font-bold text-brand-green-900 text-xl md:text-2xl mb-3">{topper.name}</h3>
-              <div className="inline-block bg-brand-green-900 text-brand-gold font-bold text-sm md:text-base px-4 py-1.5 rounded-lg shadow-inner">
-                Marks : {topper.marks}
+
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-paper mb-3 font-bengali">
+              {topper.name}
+            </h2>
+
+            <p className="text-paper/70 text-sm sm:text-base max-w-lg leading-relaxed mb-8">
+              Celebrating academic excellence and dedicated scholarship at Sitalkuchi High School.
+            </p>
+
+            <div className="pt-7 border-t border-paper/15 flex flex-wrap items-end gap-x-10 gap-y-4">
+              <div>
+                <p className="text-xs uppercase tracking-[0.14em] text-paper/60 mb-1">
+                  Marks Secured
+                </p>
+                <p className="font-serif text-5xl sm:text-6xl font-bold text-brass-400 tabular-nums leading-none">
+                  {topper.marks}
+                </p>
+              </div>
+              <div className="pb-1">
+                <p className="text-xs uppercase tracking-[0.14em] text-paper/60 mb-1">
+                  Examination
+                </p>
+                <p className="text-base font-medium text-paper">
+                  {topper.className} Topper
+                </p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </Section>
   );
 }
-

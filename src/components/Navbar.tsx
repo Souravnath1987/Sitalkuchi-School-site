@@ -1,100 +1,152 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Phone, Mail, BookOpen } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
+
+const navLinks = [
+  { name: 'About', href: '#about' },
+  { name: 'Academics', href: '#classes' },
+  { name: 'Faculty', href: '#teachers' },
+  { name: 'Gallery', href: '#gallery' },
+  { name: 'Notices', href: '#noticeboard' },
+];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 16);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Classes', href: '#classes' },
-    { name: 'Teachers', href: '#teachers' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Events', href: '#events' },
-    { name: 'Noticeboard', href: '#noticeboard' },
-    { name: 'Toppers', href: '#toppers' },
-  ];
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    const targetId = href.substring(1);
+    const el = document.getElementById(targetId);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
 
   return (
-    <header className="sticky w-full top-0 z-50 flex flex-col bg-white">
-      {/* Top Bar */}
-      <div className="bg-brand-green-900 text-brand-ivory text-xs sm:text-sm py-2 px-4 sm:px-8 flex flex-col sm:flex-row justify-between items-center transition-all duration-300">
-        <div className="flex items-center space-x-2 mb-2 sm:mb-0">
-          <MapPin size={14} className="text-brand-gold" />
-          <span>Sitalkuchi, Cooch Behar, West Bengal – 736158</span>
-        </div>
-        <div className="flex items-center space-x-4 sm:space-x-6">
-          <a href="tel:7063079183" className="flex items-center space-x-2 hover:text-brand-gold transition-colors">
-            <Phone size={14} />
-            <span>7063079183</span>
+    <header
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 border-b ${
+        isScrolled
+          ? 'bg-nav-shaded backdrop-blur-md border-ink-900/20 shadow-[0_2px_16px_rgba(26,18,11,0.12)]'
+          : 'bg-nav-shaded border-ink-900/15'
+      }`}
+    >
+      <div className="h-[3px] w-full bg-tricolor-bar" aria-hidden="true" />
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 h-16 md:h-[72px] flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line Brand Wordmark */}
+        <a
+          href="#home"
+          onClick={(e) => handleNavClick(e, '#home')}
+          className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-ink-900 whitespace-nowrap shrink-0 hover:text-ink-700 transition-colors"
+        >
+          Sitalkuchi High School
+        </a>
+
+        {/* Zone 2: 5 concise single-line nav links */}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="group relative py-1 text-sm font-semibold text-charcoal/85 hover:text-ink-900 transition-colors whitespace-nowrap shrink-0"
+            >
+              {link.name}
+              <span className="absolute left-0 right-0 bottom-0 h-[2px] bg-ink-900 scale-x-0 origin-left transition-transform duration-200 group-hover:scale-x-100" />
+            </a>
+          ))}
+        </nav>
+
+        {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
+        <div className="flex items-center gap-3 shrink-0">
+          <a
+            href="#location"
+            onClick={(e) => handleNavClick(e, '#location')}
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-tricolor-btn rounded-md transition-all whitespace-nowrap shrink-0 shadow-sm"
+          >
+            Contact Office
           </a>
-          <a href="mailto:sitalkuchihighschoolcoob@gmail.com" className="flex items-center space-x-2 hover:text-brand-gold transition-colors hidden md:flex">
-            <Mail size={14} />
-            <span>sitalkuchihighschoolcoob@gmail.com</span>
-          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-ink-900 hover:bg-paper-warm transition-colors"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Main Navbar */}
-      <nav className={`transition-all duration-300 ${isScrolled ? 'bg-brand-ivory/95 backdrop-blur-sm shadow-sm py-3' : 'bg-brand-ivory py-4 sm:py-5'} px-4 sm:px-8`}>
-        <div className="max-w-[1440px] mx-auto flex flex-col xl:flex-row justify-between items-center gap-4 xl:gap-8">
-          
-          {/* Logo/Brand */}
-          <a href="#home" className="flex items-center space-x-3 sm:space-x-4 group w-full xl:w-auto justify-center xl:justify-start">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-green-800 flex items-center justify-center text-brand-gold flex-shrink-0 group-hover:scale-105 transition-transform">
-              <BookOpen size={24} />
-            </div>
-            <div className="flex flex-col text-center xl:text-left">
-              <span className="font-serif font-bold italic text-xl sm:text-2xl xl:text-3xl text-brand-green-900 leading-tight">
-                SITALKUCHI HIGH SCHOOL
-              </span>
-              <span className="text-[9px] sm:text-[10px] xl:text-xs text-brand-text-muted mt-1 font-medium uppercase tracking-wider">
-                (H.S recognized Govt. sponsored with Co-education)
-              </span>
-              <span className="text-[9px] sm:text-[10px] xl:text-xs text-brand-gold font-medium tracking-wider uppercase mt-0.5">
-                Index No. 04 - 042 / H.S Code - 110169
-              </span>
-            </div>
-          </a>
+      {/* Subtle reading progress hairline */}
+      <motion.div
+        style={{ scaleX }}
+        className="h-[2.5px] bg-tricolor-bar origin-left w-full"
+        aria-hidden="true"
+      />
 
-          {/* Nav Links */}
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 w-full xl:w-auto">
-            {navLinks.map((link) => (
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:hidden absolute top-full left-0 right-0 bg-nav-shaded backdrop-blur-md border-b border-ink-900/20 shadow-lg px-5 py-4"
+          >
+            <div className="flex flex-col divide-y divide-paper-border/70">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className="py-3 text-base font-medium text-ink-900 hover:text-brass-600 transition-colors"
+                >
+                  {link.name}
+                </a>
+              ))}
               <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  const targetId = link.href.substring(1);
-                  const targetElement = document.getElementById(targetId);
-                  if (targetElement) {
-                    const headerOffset = 180; // approximate height of sticky header
-                    const elementPosition = targetElement.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                    window.scrollTo({
-                      top: offsetPosition,
-                      behavior: "smooth"
-                    });
-                  }
-                }}
-                className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-[10px] sm:text-xs xl:text-sm font-bold text-brand-green-900 bg-brand-cream border-2 border-brand-gold/30 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-brand-green-900 hover:text-brand-gold hover:border-brand-green-900 transition-all duration-300 uppercase tracking-widest"
+                href="#events"
+                onClick={(e) => handleNavClick(e, '#events')}
+                className="py-3 text-base font-medium text-ink-900 hover:text-brass-600 transition-colors"
               >
-                {link.name}
+                Events
               </a>
-            ))}
-          </div>
-
-        </div>
-      </nav>
+              <a
+                href="#merit-list"
+                onClick={(e) => handleNavClick(e, '#merit-list')}
+                className="py-3 text-base font-medium text-ink-900 hover:text-brass-600 transition-colors"
+              >
+                Top 10 Merit List (2026)
+              </a>
+              <a
+                href="#location"
+                onClick={(e) => handleNavClick(e, '#location')}
+                className="py-3 text-base font-medium text-brass-600 hover:text-ink-900 transition-colors"
+              >
+                Contact Office
+              </a>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

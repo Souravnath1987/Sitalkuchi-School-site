@@ -1,51 +1,145 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
-  --font-stylish: "Great Vibes", cursive;
-  
-  --color-brand-green-900: #0a2617;
-  --color-brand-green-800: #0f3b26;
-  --color-brand-green-700: #165236;
-  --color-brand-green-600: #1d6e48;
-  --color-brand-green-500: #258a5c;
-  
-  --color-brand-ivory: #fdfbf7;
-  --color-brand-cream: #f4f1e8;
-  
-  --color-brand-gold: #c5a059;
-  --color-brand-gold-light: #d8bc82;
-  
-  --color-brand-text: #1a2620;
-  --color-brand-text-muted: #3a4d42;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", "Noto Sans Bengali", ui-serif, Georgia, serif;
+  --font-bengali: "Noto Sans Bengali", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Deep Green Anchors */
+  --color-ink-950: #05220c;
+  --color-ink-900: #0b4619;
+  --color-ink-800: #136222;
+  --color-ink-700: #138808;
+  --color-ink-600: #1a9b0e;
+
+  /* Light Cream/White for Cards & Text on Dark */
+  --color-paper: #fffdf9;
+  --color-paper-warm: #fff3e3;
+  --color-paper-border: #edd5bc;
+
+  /* Gerua / Saffron Tokens */
+  --color-gerua: #ff9933;
+  --color-gerua-deep: #d95d16;
+  --color-gerua-soft: #ffb866;
+
+  /* Saffron / Accent Scale */
+  --color-brass-600: #9a3412;
+  --color-brass-500: #ea580c;
+  --color-brass-400: #ff9933;
+  --color-brass-300: #fed7aa;
+
+  /* High-Contrast Text */
+  --color-charcoal: #1c130b;
+  --color-slate-muted: #3b2a1a;
 }
 
-body {
-  background-color: var(--color-brand-ivory);
-  color: var(--color-brand-text);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ff9933;
+    color: var(--color-charcoal);
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255, 214, 102, 0.55) 0%, transparent 45%),
+      radial-gradient(circle at 88% 28%, rgba(19, 136, 8, 0.28) 0%, transparent 42%),
+      radial-gradient(circle at 20% 72%, rgba(234, 88, 12, 0.35) 0%, transparent 48%),
+      radial-gradient(circle at 85% 88%, rgba(11, 70, 25, 0.28) 0%, transparent 45%),
+      linear-gradient(155deg, #ff9933 0%, #ffad52 30%, #ffe6c2 56%, #dff0df 80%, #ffaa4c 100%);
+    background-attachment: fixed;
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0b4619;
+    outline-offset: 2px;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+.font-bengali {
+  font-family: var(--font-bengali);
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.bg-aesthetic {
-  background: linear-gradient(-45deg, #e6fcfa, #fcebe1, #e9f5e6, #fdfbf7);
-  background-size: 400% 400%;
-  animation: gradientBG 20s ease infinite;
+/* Layered Gerua, Golden Amber, Warm Cream & Emerald Green Gradients */
+.bg-nav-shaded {
+  background: linear-gradient(90deg, rgba(255, 145, 42, 0.96) 0%, rgba(255, 196, 112, 0.96) 52%, rgba(232, 245, 232, 0.96) 100%);
 }
 
-@keyframes gradientBG {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+.bg-tricolor-hero {
+  background:
+    radial-gradient(circle at 8% 20%, rgba(255, 102, 0, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 92% 80%, rgba(19, 136, 8, 0.26) 0%, transparent 48%),
+    linear-gradient(135deg, #ff942e 0%, #ffb966 36%, #fff1dc 68%, #d7eed8 100%);
+}
+
+.bg-tricolor-deep {
+  background:
+    radial-gradient(circle at 12% 15%, rgba(255, 153, 51, 0.28) 0%, transparent 45%),
+    linear-gradient(125deg, #7c2d12 0%, #b5450e 24%, #0d4f1c 68%, #05220c 100%);
+}
+
+.bg-footer-shaded {
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255, 136, 26, 0.22) 0%, transparent 45%),
+    linear-gradient(135deg, #4a1806 0%, #24260e 36%, #093814 75%, #041b09 100%);
+}
+
+.bg-section-gerua-gold {
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.55) 0%, rgba(255, 206, 132, 0.52) 55%, rgba(255, 244, 224, 0.48) 100%);
+}
+
+.bg-section-cream-green {
+  background: linear-gradient(135deg, rgba(255, 240, 214, 0.62) 0%, rgba(255, 189, 115, 0.45) 52%, rgba(208, 236, 210, 0.55) 100%);
+}
+
+.bg-section-sunset {
+  background: linear-gradient(125deg, rgba(255, 140, 36, 0.62) 0%, rgba(255, 194, 110, 0.55) 50%, rgba(214, 239, 215, 0.52) 100%);
+}
+
+.bg-tricolor-bar {
+  background: linear-gradient(90deg, #ff6f00 0%, #ff9933 28%, #fff8eb 50%, #138808 75%, #0b4619 100%);
+}
+
+.bg-tricolor-btn {
+  background: linear-gradient(100deg, #c2410c 0%, #ea580c 25%, #0f5c1e 85%, #0b4619 100%);
+}
+
+.bg-tricolor-btn:hover {
+  background: linear-gradient(100deg, #9a3412 0%, #c2410c 25%, #0b4619 85%, #05220c 100%);
+}
+
+.text-tricolor-gradient {
+  background: linear-gradient(90deg, #9a3412 0%, #c2410c 32%, #0b4619 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
