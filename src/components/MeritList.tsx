@@ -3,21 +3,27 @@ import { Section } from './Section';
 import { Trophy, Medal, Award, Clock } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
+type ClassId = 'V' | 'VI' | 'VII' | 'VIII' | 'IX';
+
 interface MeritStudent {
   position: string;
   name: string;
-  roll: string;
+  roll?: string;
+  studentId?: string;
   marks: number;
   percentage?: string;
+  grade?: string;
   section?: string;
 }
 
 interface ClassMeritData {
-  id: 'V' | 'VI' | 'VII' | 'VIII';
+  id: ClassId;
   label: string;
   bengaliLabel: string;
   maxMarks: number;
   hasData: boolean;
+  hasGrades?: boolean;
+  usesStudentId?: boolean;
   overall: MeritStudent[];
   sectionA: MeritStudent[];
   sectionB: MeritStudent[];
@@ -199,19 +205,68 @@ const meritData: ClassMeritData[] = [
       { position: '10th', section: 'A', roll: '6', name: 'SARIFA KHATUN', marks: 718, percentage: '59.83%' },
     ],
   },
+  {
+    id: 'IX',
+    label: 'Class IX',
+    bengaliLabel: 'নবম শ্রেণি',
+    maxMarks: 1400,
+    hasData: true,
+    hasGrades: true,
+    usesStudentId: true,
+    sectionA: [
+      { position: '1st', studentId: '01754922000473', name: 'AJIMA KHATUN', marks: 1206, percentage: '86.14%', grade: 'A+' },
+      { position: '2nd', studentId: '01754922000471', name: 'SULTANA YESMIN', marks: 1123, percentage: '80.21%', grade: 'A+' },
+      { position: '3rd', studentId: '01617321000104', name: 'AINDRILA ROY', marks: 1095, percentage: '78.21%', grade: 'A' },
+      { position: '4th', studentId: '01682619000878', name: 'MAHIKA NAWAJ', marks: 1090, percentage: '77.86%', grade: 'A' },
+      { position: '5th', studentId: '01754922000472', name: 'NISHAD TAMANNA', marks: 909, percentage: '64.93%', grade: 'A' },
+      { position: '6th', studentId: '01754923000007', name: 'DENISHA BARMAN', marks: 858, percentage: '61.29%', grade: 'A' },
+      { position: '7th', studentId: '01618019001251', name: 'ALIFA KHATUN', marks: 845, percentage: '60.36%', grade: 'A' },
+      { position: '8th', studentId: '01617319000843', name: 'JAYEETA BARMAN', marks: 777, percentage: '55.50%', grade: 'B+' },
+      { position: '9th', studentId: '01754922000489', name: 'KAYA RAY', marks: 737, percentage: '52.64%', grade: 'B+' },
+      { position: '10th', studentId: '01617319000806', name: 'BIPASA ADHIKARY', marks: 733, percentage: '52.36%', grade: 'B+' },
+    ],
+    sectionB: [
+      { position: '1st', studentId: '01682619000870', name: 'JISHAN ALAM', marks: 1283, percentage: '91.64%', grade: 'AA' },
+      { position: '2nd', studentId: '01754922000483', name: 'DIPRO JYOTI KUMAR BARMAN', marks: 1262, percentage: '90.14%', grade: 'AA' },
+      { position: '3rd', studentId: '01824521000022', name: 'SAWOM AHMED', marks: 1258, percentage: '89.86%', grade: 'A+' },
+      { position: '4th', studentId: '01617321000109', name: 'RAHAM UL ISLAM', marks: 1212, percentage: '86.57%', grade: 'A+' },
+      { position: '5th', studentId: '01682719000071', name: 'TAHIM AAYAN ALAM', marks: 1211, percentage: '86.50%', grade: 'A+' },
+      { position: '6th', studentId: '01617321000134', name: 'DEB BARMAN', marks: 1092, percentage: '78.00%', grade: 'A' },
+      { position: '6th', studentId: '01681819001614', name: 'JYOTIRMOY BARMAN', marks: 1092, percentage: '78.00%', grade: 'A' },
+      { position: '7th', studentId: '01681719000037', name: 'ROUNAK BARMAN', marks: 912, percentage: '65.14%', grade: 'A' },
+      { position: '8th', studentId: '01754922000486', name: 'DEBOBRATA ADHIKARY', marks: 844, percentage: '60.29%', grade: 'A' },
+      { position: '9th', studentId: '01617921000072', name: 'BILAS BARMAN', marks: 824, percentage: '58.86%', grade: 'B+' },
+    ],
+    overall: [
+      { position: '1st', section: 'IX (B)', name: 'JISHAN ALAM', marks: 1283, percentage: '91.64%', grade: 'AA' },
+      { position: '2nd', section: 'IX (B)', name: 'DIPRO JYOTI KUMAR BARMAN', marks: 1262, percentage: '90.14%', grade: 'AA' },
+      { position: '3rd', section: 'IX (B)', name: 'SAWOM AHMED', marks: 1258, percentage: '89.86%', grade: 'A+' },
+      { position: '4th', section: 'IX (B)', name: 'RAHAM UL ISLAM', marks: 1212, percentage: '86.57%', grade: 'A+' },
+      { position: '5th', section: 'IX (B)', name: 'TAHIM AAYAN ALAM', marks: 1211, percentage: '86.50%', grade: 'A+' },
+      { position: '6th', section: 'IX (A)', name: 'AJIMA KHATUN', marks: 1206, percentage: '86.14%', grade: 'A+' },
+      { position: '7th', section: 'IX (A)', name: 'SULTANA YESMIN', marks: 1123, percentage: '80.21%', grade: 'A+' },
+      { position: '8th', section: 'IX (A)', name: 'AINDRILA ROY', marks: 1095, percentage: '78.21%', grade: 'A' },
+      { position: '9th', section: 'IX (B)', name: 'DEB BARMAN', marks: 1092, percentage: '78.00%', grade: 'A' },
+      { position: '9th', section: 'IX (B)', name: 'JYOTIRMOY BARMAN', marks: 1092, percentage: '78.00%', grade: 'A' },
+      { position: '10th', section: 'IX (A)', name: 'MAHIKA NAWAJ', marks: 1090, percentage: '77.86%', grade: 'A' },
+    ],
+  },
 ];
 
 type ViewMode = 'overall' | 'sectionA' | 'sectionB';
 
 export function MeritList() {
-  const [selectedClass, setSelectedClass] = useState<'V' | 'VI' | 'VII' | 'VIII'>('V');
+  const [selectedClass, setSelectedClass] = useState<ClassId>('V');
   const [viewMode, setViewMode] = useState<ViewMode>('overall');
 
   const activeData = meritData.find((c) => c.id === selectedClass)!;
   const rows = activeData[viewMode];
   const topThree = rows.slice(0, 3);
+  const showStudentIdColumn = Boolean(activeData.usesStudentId && viewMode !== 'overall');
+  const showRollColumn = !activeData.usesStudentId;
+  const showGradeColumn = Boolean(activeData.hasGrades);
 
-  const handleClassChange = (id: 'V' | 'VI' | 'VII' | 'VIII') => {
+  const handleClassChange = (id: ClassId) => {
     setSelectedClass(id);
     setViewMode('overall');
   };
@@ -229,7 +284,7 @@ export function MeritList() {
               Class-Wise Top 10 Achievers
             </h2>
             <p className="text-sm sm:text-base text-slate-muted font-bengali">
-              ২০২৬ সালের পরীক্ষায় প্রতিটি শ্রেণির (V – VIII) মেধা তালিকা ও সেরা ১০ জন শিক্ষার্থীর ফলাফল।
+              ২০২৬ সালের পরীক্ষায় প্রতিটি শ্রেণির (V – IX) মেধা তালিকা ও সেরা ১০ জন শিক্ষার্থীর ফলাফল।
             </p>
           </div>
 
@@ -387,7 +442,14 @@ export function MeritList() {
                       </h3>
 
                       <p className={`text-xs font-medium mb-5 tabular-nums ${cardStyles.meta}`}>
-                        {student.section ? `Section ${student.section} · ` : ''}Roll No. {student.roll}
+                        {[
+                          student.section ? (activeData.usesStudentId ? student.section : `Section ${student.section}`) : '',
+                          student.roll ? `Roll No. ${student.roll}` : '',
+                          student.studentId ? `BSP ID: ${student.studentId}` : '',
+                          student.grade ? `Grade ${student.grade}` : '',
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
                       </p>
 
                       <div className={`pt-4 border-t flex items-center justify-between gap-2 tabular-nums ${cardStyles.divider}`}>
@@ -433,11 +495,19 @@ export function MeritList() {
                         {viewMode === 'overall' && (
                           <th className="py-3.5 px-5 w-28">Section</th>
                         )}
-                        <th className="py-3.5 px-5 w-24">Roll No.</th>
+                        {showRollColumn && (
+                          <th className="py-3.5 px-5 w-24">Roll No.</th>
+                        )}
+                        {showStudentIdColumn && (
+                          <th className="py-3.5 px-5 w-44">Student ID (BSP)</th>
+                        )}
                         <th className="py-3.5 px-5 text-right w-36">
                           Marks ({activeData.maxMarks})
                         </th>
                         <th className="py-3.5 px-5 text-right w-28">Percentage</th>
+                        {showGradeColumn && (
+                          <th className="py-3.5 px-5 text-center w-24">Grade</th>
+                        )}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-paper-border/80 text-sm">
@@ -460,7 +530,7 @@ export function MeritList() {
                             : 'text-ink-900';
                         return (
                         <tr
-                          key={`${viewMode}-${student.roll}-${student.name}`}
+                          key={`${viewMode}-${student.studentId ?? student.roll ?? idx}-${student.name}`}
                           className={`transition-colors ${rowTint}`}
                         >
                           <td className={`py-3.5 px-5 font-bold tabular-nums ${posColor}`}>
@@ -474,9 +544,16 @@ export function MeritList() {
                               {student.section}
                             </td>
                           )}
-                          <td className="py-3.5 px-5 text-slate-muted tabular-nums">
-                            {student.roll}
-                          </td>
+                          {showRollColumn && (
+                            <td className="py-3.5 px-5 text-slate-muted tabular-nums">
+                              {student.roll}
+                            </td>
+                          )}
+                          {showStudentIdColumn && (
+                            <td className="py-3.5 px-5 text-slate-muted tabular-nums font-mono text-xs">
+                              {student.studentId}
+                            </td>
+                          )}
                           <td className="py-3.5 px-5 text-right font-semibold text-ink-900 tabular-nums">
                             {student.marks}
                             <span className="text-slate-muted font-normal text-xs ml-1">
@@ -486,6 +563,11 @@ export function MeritList() {
                           <td className="py-3.5 px-5 text-right font-semibold text-brass-600 tabular-nums">
                             {formatPct(student.marks, activeData.maxMarks, student.percentage)}
                           </td>
+                          {showGradeColumn && (
+                            <td className="py-3.5 px-5 text-center font-bold text-ink-900">
+                              {student.grade}
+                            </td>
+                          )}
                         </tr>
                         );
                       })}
