@@ -170,7 +170,7 @@ const meritData: ClassMeritData[] = [
     hasData: true,
     sectionA: [
       { position: '1st', roll: '1', name: 'BHUMIKA BARMAN', marks: 1127, percentage: '93.92%' },
-      { position: '2nd', roll: '14', name: 'MEHZABIN PRAMANIK', marks: 938, percentage: '78.17%' },
+      { position: '2nd', roll: '14', name: 'MEHZABIN PRAMANIK', marks: 1036, percentage: '86.33%' },
       { position: '3rd', roll: '2', name: 'SAYANTIKA BARMAN', marks: 838, percentage: '69.83%' },
       { position: '4th', roll: '3', name: 'LUFAT TASNIM', marks: 821, percentage: '68.42%' },
       { position: '5th', roll: '4', name: 'DHARANA ADHIKARY', marks: 731, percentage: '60.92%' },
@@ -195,8 +195,8 @@ const meritData: ClassMeritData[] = [
     overall: [
       { position: '1st', section: 'A', roll: '1', name: 'BHUMIKA BARMAN', marks: 1127, percentage: '93.92%' },
       { position: '2nd', section: 'B', roll: '1', name: 'BIBEK BARMAN', marks: 1070, percentage: '89.17%' },
-      { position: '3rd', section: 'B', roll: '2', name: 'KINGSHUK ADHIKARY', marks: 952, percentage: '79.33%' },
-      { position: '4th', section: 'A', roll: '14', name: 'MEHZABIN PRAMANIK', marks: 938, percentage: '78.17%' },
+      { position: '3rd', section: 'A', roll: '14', name: 'MEHZABIN PRAMANIK', marks: 1036, percentage: '86.33%' },
+      { position: '4th', section: 'B', roll: '2', name: 'KINGSHUK ADHIKARY', marks: 952, percentage: '79.33%' },
       { position: '5th', section: 'A', roll: '2', name: 'SAYANTIKA BARMAN', marks: 838, percentage: '69.83%' },
       { position: '6th', section: 'A', roll: '3', name: 'LUFAT TASNIM', marks: 821, percentage: '68.42%' },
       { position: '7th', section: 'B', roll: '7', name: 'JOYDIP BARMAN', marks: 809, percentage: '67.42%' },
